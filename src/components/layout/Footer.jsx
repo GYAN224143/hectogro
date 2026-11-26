@@ -1,4 +1,20 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import Reveal from "../common/Reveal";
+import siteConfig from "../../data/siteConfig";
+
+const quickLinks = [
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Services", to: "/services" },
+  { label: "Industries", to: "/industries" },
+  { label: "Why Choose Us", to: "/why-choose-us" },
+  { label: "Testimonials", to: "/testimonials" },
+  { label: "Our Clients", to: "/clients" },
+  { label: "Contact Us", to: "/contact" },
+];
+
+const copyrightYear = new Date().getFullYear();
 
 const Footer = () => {
   return (
@@ -6,7 +22,7 @@ const Footer = () => {
       id="contact"
       className="bg-slate-900 text-slate-300 py-16 border-t border-slate-800"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand & Tagline */}
           <div>
@@ -21,7 +37,7 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://linkedin.com/in/puneetmehendiratta"
+                href={siteConfig.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-white transition-colors"
@@ -41,46 +57,16 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-bold text-lg mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              <li>
-                <a
-                  href="#about"
-                  className="hover:text-orange-400 transition-colors"
-                >
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#services"
-                  className="hover:text-orange-400 transition-colors"
-                >
-                  Services
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#industries"
-                  className="hover:text-orange-400 transition-colors"
-                >
-                  Industries
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#testimonials"
-                  className="hover:text-orange-400 transition-colors"
-                >
-                  Testimonials
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#clients"
-                  className="hover:text-orange-400 transition-colors"
-                >
-                  Clients
-                </a>
-              </li>
+              {quickLinks.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="transition-colors hover:text-orange-400"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -111,11 +97,12 @@ const Footer = () => {
                 <span>
                   <strong>Regd Address:</strong>
                   <br />
-                  J 49, Sector Gamma 2,
-                  <br />
-                  Greater Noida – 201308,
-                  <br />
-                  Uttar Pradesh, INDIA
+                  {siteConfig.contact.address.map((line) => (
+                    <React.Fragment key={line}>
+                      {line}
+                      <br />
+                    </React.Fragment>
+                  ))}
                 </span>
               </li>
               <li className="flex items-center">
@@ -133,18 +120,15 @@ const Footer = () => {
                   />
                 </svg>
                 <div className="flex flex-col">
-                  <a
-                    href="mailto:hectogro@gmail.com"
-                    className="hover:text-orange-400 transition-colors"
-                  >
-                    hectogro@gmail.com
-                  </a>
-                  <a
-                    href="mailto:puneet@hectogro.com"
-                    className="hover:text-orange-400 transition-colors"
-                  >
-                    puneet@hectogro.com
-                  </a>
+                  {siteConfig.contact.emails.map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="transition-colors hover:text-orange-400"
+                    >
+                      {email}
+                    </a>
+                  ))}
                 </div>
               </li>
               <li className="flex items-center">
@@ -162,10 +146,10 @@ const Footer = () => {
                   />
                 </svg>
                 <a
-                  href="tel:+919560556673"
+                  href={`tel:${siteConfig.contact.phoneHref}`}
                   className="hover:text-orange-400 transition-colors"
                 >
-                  +91 9560556673
+                  {siteConfig.contact.phoneDisplay}
                 </a>
               </li>
             </ul>
@@ -175,11 +159,11 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-800 text-center md:flex md:justify-between md:text-left text-sm text-slate-500">
           <p>
-            &copy; {new Date().getFullYear()} HECTO GRO®. All rights reserved.
+            &copy; {copyrightYear} HECTO GRO®. All rights reserved.
           </p>
           <p className="mt-2 md:mt-0">
             <a
-              href="http://www.hectogro.com"
+              href={siteConfig.contact.website}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-orange-400 transition-colors"
@@ -188,7 +172,7 @@ const Footer = () => {
             </a>
           </p>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 };

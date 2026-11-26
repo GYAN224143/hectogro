@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+:root {
+  --brand-teal: #006070;
+  --brand-deep-teal: #205070;
+  --brand-orange: #e08030;
+  --brand-peach: #f0c090;
+  --brand-paper: #faf8f3;
+  --brand-mist: #edf3f2;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

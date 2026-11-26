@@ -1,559 +1,575 @@
-import React from "react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  Clock3,
+  Factory,
+  Globe2,
+  Handshake,
+  Leaf,
+  Quote,
+  ShieldCheck,
+  TrendingUp,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import Button from "../components/common/Button";
+import Container from "../components/common/Container";
+import Reveal from "../components/common/Reveal";
+import homepageImages from "../data/homepageImages";
+import services from "../data/services";
+import siteConfig from "../data/siteConfig";
 
-const Home = () => {
+const serviceImages = {
+  "manufacturing-consulting": homepageImages.manufacturing,
+  "executive-search-placement": homepageImages.executiveSearch,
+};
+
+const reasons = [
+  { title: "30 years of industrial experience", Icon: Clock3 },
+  { title: "Sustainable solutions", Icon: Leaf },
+  { title: "A healthy professional network", Icon: Handshake },
+  { title: "International business exposure", Icon: Globe2 },
+  { title: "A reliable, ethical partner", Icon: ShieldCheck },
+  { title: "A better value proposition", Icon: TrendingUp },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Mr. Puneet Mehendiratta provided the consultation to our organization, with numerous improvement proposals demonstrated to our manufacturing team. Reduced cutting tool costs, power costs in the utility, and Poke-Yoke implementation are a few that have been put into practice. We value his input and wish him Good Luck in all his future endeavors.",
+    name: "Kuldeep Singh Rathee",
+    role: "Chairman and Managing Director, ASK Automotive Ltd",
+  },
+  {
+    quote:
+      "We thank you and appreciate your great support guidance and help in hiring professionals with the utmost Efficiency for our business. Looking forward to establishing a continued business relationship with your organization in the future.",
+    name: "Amit Solanki",
+    role: "Director, India Operation, JSTI Transformers",
+  },
+  {
+    quote:
+      "A training session full with fun and enjoyment has ultimately resulted into augmented cohesiveness among our team members. Thanks, HECTO GRO for organizing such a great session.",
+    name: "Deepak Upreti",
+    role: "Director, India Operation TCCI Manufacturing India",
+  },
+];
+
+const clients = [
+  "TCCI",
+  "JSTI",
+  "NBC (CK Birla)",
+  "ALP Overseas",
+  "Beam Infotech",
+  "ARK",
+  "Knorr-Bremse",
+  "Sandhar",
+  "Amo",
+  "Motherson",
+  "Trendzlink",
+  "Sujan Group",
+  "Mahavir",
+  "Sigma Materials",
+  "Sona Mandhira",
+];
+
+const metrics = [
+  { value: "30+", label: "years of the founder’s manufacturing experience" },
+  { value: "2021", label: "year HECTO GRO® was founded" },
+  { value: "5", label: "states served through client engagements" },
+];
+
+function Home() {
   return (
-    <div className="w-full">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10">
-          <div className="max-w-3xl">
-            <p className="text-orange-400 font-semibold tracking-widest uppercase text-sm mb-4">
-              Unlocking Potential, Delivering Results
-            </p>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
-              Boost Operational Efficiency with{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400">
-                HECTO GRO®
-              </span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed">
-              An Indian consulting firm focused on boosting operational
-              efficiency and providing executive search services to help
-              organizations fill key roles.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="#services"
-                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3.5 rounded-full font-bold shadow-lg transition-all transform hover:-translate-y-1 text-center"
-              >
-                Explore Our Services
-              </a>
-              <a
-                href="#contact"
-                className="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/20 px-8 py-3.5 rounded-full font-bold transition-all transform hover:-translate-y-1 text-center"
-              >
-                Get in Touch
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About & Founder Section */}
-      <section id="about" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-                About Us & Our Vision
-              </h2>
-              <p className="text-lg text-slate-600 mb-6">
-                Founded in 2021, HECTO GRO® is dedicated to being a trustworthy
-                and ethical business associate in the management and HR
-                consulting field.
+    <div className="w-full overflow-hidden">
+      <section className="relative isolate bg-[var(--brand-paper)]">
+        <div
+          aria-hidden="true"
+          className="absolute -right-36 -top-32 h-80 w-80 rounded-full bg-[var(--brand-peach)]/35"
+        />
+        <Container className="relative z-10 py-14 sm:py-18 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+            <Reveal animateOnLoad className="max-w-2xl">
+              <p className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-teal)] sm:text-sm">
+                <span className="h-px w-8 bg-[var(--brand-orange)]" />
+                Unlocking Potential · Delivering Results
               </p>
-              <div className="bg-slate-50 border-l-4 border-orange-500 p-6 rounded-r-xl mb-8">
-                <h3 className="text-xl font-bold text-slate-900 mb-2">
-                  Our Mission
-                </h3>
-                <p className="text-slate-600 italic">
-                  "To recommend and provide optimal solutions within a set time
-                  frame to our clients for their key challenges in production,
-                  quality, maintenance, and HR functions."
-                </p>
+              <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-[var(--brand-deep-teal)] sm:text-5xl lg:text-6xl">
+                Better operations.
+                <span className="block text-[var(--brand-orange)]">
+                  Stronger teams.
+                </span>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+                HECTO GRO® helps organizations improve operational efficiency
+                and find talent for key roles through manufacturing consulting
+                and executive search.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button to="/services">
+                  Explore our services
+                  <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+                </Button>
+                <Button to="/about" variant="secondary">
+                  Get to know us
+                </Button>
               </div>
-
-              <h3 className="text-2xl font-bold text-slate-900 mb-4">
-                Founder's Profile
-              </h3>
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                <h4 className="text-xl font-bold text-orange-600">
-                  Puneet Mehendiratta
-                </h4>
-                <p className="text-sm font-medium text-slate-500 mb-4 pb-4 border-b border-slate-100">
-                  Operations | Quality | NPD | Casting | Machining | Automotive
-                  | Green Field
-                </p>
-                <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                  An Engineering graduate with 30+ years of rich professional
-                  experience in the manufacturing industry with expertise in the
-                  Japanese system, including work with Automotive OEM and Tier
-                  1.
-                </p>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  He held senior positions and excelled in organizational
-                  dynamics, plant setup, and supplier management strategies.
-                  Started his career in 1994 with Continental Engines, followed
-                  by Hero Honda Motors, Subros, Trelleborg, Schaeffler (FAG),
-                  Calsonic Kansei Motherson, and two more organizations till
-                  mid-2021.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-orange-200 to-yellow-100 rounded-3xl transform rotate-3 scale-105"></div>
-              <div className="relative bg-slate-900 text-white p-8 md:p-12 rounded-3xl shadow-xl flex flex-col justify-center h-full">
-                <svg
-                  className="w-12 h-12 text-orange-500 mb-6"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-                <p className="text-2xl md:text-3xl font-light italic leading-relaxed mb-6">
-                  "Efficiency is doing things right; Effectiveness is doing the
-                  right things."
-                </p>
-                <p className="text-orange-400 font-bold text-lg">
-                  - Peter Drucker
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              Our Services
-            </h2>
-            <p className="text-lg text-slate-600">
-              Delivering sustainable solutions and a better value proposition to
-              unlock your organization's potential.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Manufacturing */}
-            <div className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-100">
-              <div className="w-14 h-14 bg-orange-100 text-orange-500 rounded-xl flex items-center justify-center mb-6">
-                <svg
-                  className="w-8 h-8"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-600">
+                <span className="inline-flex items-center gap-2">
+                  <BadgeCheck
+                    aria-hidden="true"
+                    className="h-4 w-4 text-[var(--brand-orange)]"
                   />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4">
-                Manufacturing Consulting
-              </h3>
-              <ul className="space-y-3 text-slate-600">
-                <li className="flex items-start gap-2">
-                  <svg
-                    className="w-5 h-5 text-green-500 mt-0.5 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>
-                    <strong className="text-slate-800">Production:</strong>{" "}
-                    Productivity Enhancement, Process Cost Optimization, Muda
-                    Elimination.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <svg
-                    className="w-5 h-5 text-green-500 mt-0.5 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>
-                    <strong className="text-slate-800">Quality:</strong> Quality
-                    Advancement, Error Proofing (Poke-Yoke), COPQ Reduction.
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Human Resources */}
-            <div className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-100">
-              <div className="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6">
-                <svg
-                  className="w-8 h-8"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                  Founded in 2021
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Factory
+                    aria-hidden="true"
+                    className="h-4 w-4 text-[var(--brand-orange)]"
                   />
-                </svg>
+                  Manufacturing expertise
+                </span>
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4">
-                Executive Search & Placement
-              </h3>
-              <ul className="space-y-3 text-slate-600">
-                <li className="flex items-start gap-2">
-                  <svg
-                    className="w-5 h-5 text-blue-500 mt-0.5 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>
-                    <strong className="text-slate-800">Professionals:</strong> 3
-                    to 30 Years of Experience across all functions.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <svg
-                    className="w-5 h-5 text-blue-500 mt-0.5 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>
-                    <strong className="text-slate-800">Industry:</strong>{" "}
-                    Automotive, Industrial, Electronics.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <svg
-                    className="w-5 h-5 text-blue-500 mt-0.5 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>
-                    <strong className="text-slate-800">Companies:</strong> MNC &
-                    JV, Tier 1, OEM.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <svg
-                    className="w-5 h-5 text-blue-500 mt-0.5 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>
-                    <strong className="text-slate-800">Range:</strong>{" "}
-                    Candidates from PAN India, serving clients in 5 States.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+            </Reveal>
 
-      {/* Industries We Serve */}
-      <section id="industries" className="py-20 bg-slate-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Industries We Serve
-            </h2>
-            <p className="text-slate-400">
-              OEM and Tier 1 expertise across multiple process and product
-              types.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h3 className="text-2xl font-bold text-orange-400 mb-6 border-b border-slate-700 pb-2">
-                Process Types
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {[
-                  "Stamping",
-                  "Welding",
-                  "Casting",
-                  "Forging",
-                  "Machining",
-                  "Painting",
-                  "Heat Treatment",
-                ].map((item) => (
-                  <span
-                    key={item}
-                    className="bg-slate-800 text-slate-200 px-4 py-2 rounded-lg text-sm font-medium border border-slate-700 hover:border-orange-500 transition-colors cursor-default"
-                  >
-                    {item}
+            <Reveal
+              animateOnLoad
+              delay={0.12}
+              whileHover={{ y: -3 }}
+              className="relative mx-auto w-full max-w-xl"
+            >
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-[var(--brand-teal)] shadow-2xl shadow-[var(--brand-deep-teal)]/15 sm:aspect-[1.08/1]">
+                <img
+                  src={homepageImages.hero.src}
+                  srcSet={homepageImages.hero.srcSet}
+                  sizes={homepageImages.hero.sizes}
+                  alt={homepageImages.hero.alt}
+                  fetchPriority="high"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#123c45]/75 via-transparent to-[#123c45]/5" />
+                <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-white sm:bottom-8 sm:left-8 sm:right-8">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
+                      HECTO GRO®
+                    </p>
+                    <p className="mt-1 text-xl font-semibold sm:text-2xl">
+                      Experience that moves work forward.
+                    </p>
+                  </div>
+                  <span className="hidden rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm backdrop-blur-md sm:inline-block">
+                    Operations · Quality · People
                   </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold text-orange-400 mb-6 border-b border-slate-700 pb-2">
-                Product Types
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {[
-                  "Frame / Chassis",
-                  "Bearing",
-                  "Gears / Sprocket",
-                  "Radiator / Condenser",
-                  "A C Compressor",
-                  "Shock Absorber",
-                  "Drive Chain",
-                  "2 Wheeler",
-                  "Castor Wheel",
-                  "Brakes",
-                  "Transmission",
-                  "Air Conditioner",
-                ].map((item) => (
-                  <span
-                    key={item}
-                    className="bg-slate-800 text-slate-200 px-4 py-2 rounded-lg text-sm font-medium border border-slate-700 hover:border-orange-500 transition-colors cursor-default"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Us Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              Why Us?
-            </h2>
-            <p className="text-lg text-slate-600">
-              Partnering with us brings distinct advantages to your business.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
-            {[
-              {
-                title: "30 Years of Rich Industrial Experience",
-                icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
-              },
-              {
-                title: "Sustainable Solutions",
-                icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-              },
-              {
-                title: "Healthy Network",
-                icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
-              },
-              {
-                title: "International Business Exposure",
-                icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-              },
-              {
-                title: "Reliable",
-                icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
-              },
-              {
-                title: "Better Value Proposition",
-                icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-              },
-            ].map((feature, idx) => (
-              <div
-                key={idx}
-                className="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-md transition-shadow"
-              >
-                <div className="w-12 h-12 mx-auto bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mb-4">
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d={feature.icon}
-                    />
-                  </svg>
                 </div>
-                <h4 className="font-bold text-slate-800">{feature.title}</h4>
               </div>
+              <div className="absolute -bottom-5 left-4 rounded-2xl border border-white/70 bg-white px-5 py-4 shadow-xl sm:-left-6 sm:bottom-8">
+                <p className="text-2xl font-bold text-[var(--brand-teal)]">
+                  30+
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-slate-600">
+                  years of manufacturing experience
+                </p>
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full border-[12px] border-[var(--brand-orange)]/25 sm:-right-7 sm:-top-7"
+              />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      <section
+        aria-label="HECTO GRO at a glance"
+        className="bg-[var(--brand-teal)] py-8 text-white sm:py-10"
+      >
+        <Container>
+          <div className="grid gap-6 sm:grid-cols-3 sm:gap-4">
+            {metrics.map((metric, index) => (
+              <Reveal
+                key={metric.value}
+                delay={index * 0.06}
+                className="flex items-center gap-4 border-white/20 sm:justify-center sm:border-r last:sm:border-r-0"
+              >
+                <p className="text-3xl font-semibold tracking-tight text-[var(--brand-peach)] sm:text-4xl">
+                  {metric.value}
+                </p>
+                <p className="max-w-48 text-sm leading-5 text-white/85">
+                  {metric.label}
+                </p>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              Testimonials
-            </h2>
-            <p className="text-lg text-slate-600">
-              What our clients say about us.
+      <section id="about" className="bg-white py-16 sm:py-20 lg:py-24">
+        <Container>
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <Reveal
+              whileHover={{ y: -3 }}
+              className="group relative order-2 lg:order-1"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-[var(--brand-mist)]">
+                <img
+                  src={homepageImages.about.src}
+                  srcSet={homepageImages.about.srcSet}
+                  sizes={homepageImages.about.sizes}
+                  alt={homepageImages.about.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <div className="absolute -bottom-5 right-4 max-w-[15rem] rounded-2xl bg-[var(--brand-peach)] px-5 py-4 text-[var(--brand-deep-teal)] shadow-lg sm:right-8">
+                <p className="text-sm font-bold">Grounded in real experience</p>
+                <p className="mt-1 text-xs leading-5">
+                  Operations · Quality · Manufacturing
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal className="order-1 lg:order-2">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
+                About HECTO GRO®
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight text-[var(--brand-deep-teal)] sm:text-4xl">
+                Deep manufacturing knowledge. A practical point of view.
+              </h2>
+              <p className="mt-5 leading-7 text-slate-600">
+                Founded in 2021, HECTO GRO® is a consulting firm focused on
+                boosting operational efficiency and supporting organizations
+                with executive search for key roles.
+              </p>
+              <div className="mt-6 border-l-4 border-[var(--brand-orange)] bg-[var(--brand-paper)] px-5 py-4">
+                <p className="text-sm font-semibold text-[var(--brand-deep-teal)]">
+                  Our mission
+                </p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Recommend and provide optimal solutions within a set time
+                  frame for challenges in production, quality, maintenance, and
+                  HR.
+                </p>
+              </div>
+              <Link
+                to="/about"
+                className="mt-7 inline-flex items-center gap-2 font-semibold text-[var(--brand-teal)] transition-colors hover:text-[var(--brand-orange)]"
+              >
+                More about our experience
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      <section id="services" className="bg-[var(--brand-paper)] py-16 sm:py-20 lg:py-24">
+        <Container>
+          <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
+              What we do
             </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
-              <div className="text-orange-400 mb-4">
-                <svg
-                  className="w-8 h-8"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-              </div>
-              <p className="text-slate-600 italic flex-grow mb-6">
-                "Mr. Puneet Mehendiratta provided the consultation to our
-                organization, with numerous improvement proposals demonstrated
-                to our manufacturing team. Reduced cutting tool costs, power
-                costs in the utility, and Poke-Yoke implementation are a few
-                that have been put into practice. We value his input and wish
-                him Good Luck in all his future endeavors."
-              </p>
-              <div>
-                <p className="font-bold text-slate-900">Kuldeep Singh Rathee</p>
-                <p className="text-sm text-slate-500">
-                  Chairman and Managing Director, ASK Automotive Ltd
-                </p>
-              </div>
-            </div>
+            <h2 className="mt-3 text-3xl font-semibold text-[var(--brand-deep-teal)] sm:text-4xl">
+              Expertise for the work that matters
+            </h2>
+            <p className="mt-4 leading-7 text-slate-600">
+              Focused support for manufacturing performance and the people who
+              help your organization grow.
+            </p>
+          </Reveal>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {services.map((service, index) => {
+              const image = serviceImages[service.slug];
 
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
-              <div className="text-orange-400 mb-4">
-                <svg
-                  className="w-8 h-8"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
+              return (
+                <Reveal
+                  as="article"
+                  key={service.slug}
+                  delay={index * 0.1}
+                  whileHover={{ y: -5 }}
+                  className="overflow-hidden rounded-[1.5rem] border border-slate-100 bg-white shadow-sm transition-shadow hover:shadow-xl"
                 >
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-              </div>
-              <p className="text-slate-600 italic flex-grow mb-6">
-                "We thank you and appreciate your great support guidance and
-                help in hiring professionals with the utmost Efficiency for our
-                business. Looking forward to establishing a continued business
-                relationship with your organization in the future."
-              </p>
-              <div>
-                <p className="font-bold text-slate-900">Amit Solanki</p>
-                <p className="text-sm text-slate-500">
-                  Director, India Operation, JSTI Transformers
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
-              <div className="text-orange-400 mb-4">
-                <svg
-                  className="w-8 h-8"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-              </div>
-              <p className="text-slate-600 italic flex-grow mb-6">
-                "A training session full with fun and enjoyment has ultimately
-                resulted into augmented cohesiveness among our team members.
-                Thanks, HECTO GRO for organizing such a great session."
-              </p>
-              <div>
-                <p className="font-bold text-slate-900">Deepak Upreti</p>
-                <p className="text-sm text-slate-500">
-                  Director, India Operation TCCI Manufacturing India
-                </p>
-              </div>
-            </div>
+                  <div className="group relative aspect-[16/9] overflow-hidden bg-[var(--brand-mist)]">
+                    <img
+                      src={image.src}
+                      srcSet={image.srcSet}
+                      sizes={image.sizes}
+                      alt={image.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#123c45]/65 via-transparent to-transparent" />
+                    <span className="absolute bottom-5 left-6 rounded-full border border-white/50 bg-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                      {index === 0 ? "Operational improvement" : "Executive search"}
+                    </span>
+                  </div>
+                  <div className="p-6 sm:p-8">
+                    <h3 className="text-2xl font-semibold text-[var(--brand-deep-teal)]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3 leading-6 text-slate-600">
+                      {service.summary}
+                    </p>
+                    <ul className="mt-5 space-y-3">
+                      {service.capabilities.slice(0, 3).map((capability) => (
+                        <li
+                          key={capability.title}
+                          className="flex items-start gap-3 text-sm leading-5 text-slate-600"
+                        >
+                          <Check
+                            aria-hidden="true"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-orange)]"
+                          />
+                          <span>
+                            <strong className="text-slate-800">
+                              {capability.title}:
+                            </strong>{" "}
+                            {capability.description}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="mt-6 inline-flex items-center gap-2 font-semibold text-[var(--brand-teal)] transition-colors hover:text-[var(--brand-orange)]"
+                    >
+                      Explore this service
+                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Clients */}
-      <section id="clients" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-12">
-            Our Valued Clients
-          </h2>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
-            {/* Replacing logos with text for now, but in a real app you'd use img tags */}
-            {[
-              "TCCI",
-              "JSTI",
-              "NBC (CK Birla)",
-              "ALP Overseas",
-              "Beam Infotech",
-              "ARK",
-              "Knorr-Bremse",
-              "Sandhar",
-              "Amo",
-              "Motherson",
-              "Trendzlink",
-              "Sujan Group",
-              "Mahavir",
-              "Sigma Materials",
-              "Sona Mandhira",
-            ].map((client, i) => (
-              <span
-                key={i}
-                className="text-xl md:text-2xl font-bold text-slate-400 hover:text-orange-500 transition-colors cursor-pointer"
+      <section
+        id="why-choose-us"
+        className="bg-[var(--brand-mist)] py-16 sm:py-20 lg:py-24"
+      >
+        <Container>
+          <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <Reveal
+              whileHover={{ y: -3 }}
+              className="group relative overflow-hidden rounded-[1.75rem] bg-[var(--brand-teal)]"
+            >
+              <div className="aspect-[4/3] lg:aspect-[0.92/1]">
+                <img
+                  src={homepageImages.whyChooseUs.src}
+                  srcSet={homepageImages.whyChooseUs.srcSet}
+                  sizes={homepageImages.whyChooseUs.sizes}
+                  alt={homepageImages.whyChooseUs.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#123c45]/80 via-[#123c45]/10 to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6 text-white sm:bottom-8 sm:left-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
+                  Our approach
+                </p>
+                <p className="mt-2 text-2xl font-semibold">
+                  Practical insight. Trusted partnership.
+                </p>
+              </div>
+            </Reveal>
+            <div>
+              <Reveal>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
+                  Why HECTO GRO®
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold leading-tight text-[var(--brand-deep-teal)] sm:text-4xl">
+                  Experience that keeps the solution grounded.
+                </h2>
+                <p className="mt-4 max-w-2xl leading-7 text-slate-600">
+                  Work with an experienced, reliable partner focused on
+                  sustainable solutions and a better value proposition.
+                </p>
+              </Reveal>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {reasons.map(({ title, Icon }, index) => (
+                  <Reveal
+                    as="div"
+                    key={title}
+                    delay={index * 0.04}
+                    className="flex items-start gap-3 rounded-xl border border-white/80 bg-white/80 p-4"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-peach)]/45 text-[var(--brand-teal)]">
+                      <Icon aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                    <p className="pt-1 text-sm font-semibold leading-5 text-[var(--brand-deep-teal)]">
+                      {title}
+                    </p>
+                  </Reveal>
+                ))}
+              </div>
+              <Link
+                to="/why-choose-us"
+                className="mt-7 inline-flex items-center gap-2 font-semibold text-[var(--brand-teal)] transition-colors hover:text-[var(--brand-orange)]"
+              >
+                See why clients choose us
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section id="testimonials" className="bg-[var(--brand-deep-teal)] py-16 sm:py-20 lg:py-24">
+        <Container>
+          <div className="grid items-center gap-8 md:grid-cols-[0.75fr_1.25fr]">
+            <Reveal
+              whileHover={{ y: -3 }}
+              className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-[var(--brand-teal)] md:aspect-[1.1/1]"
+            >
+              <img
+                src={homepageImages.testimonials.src}
+                srcSet={homepageImages.testimonials.srcSet}
+                sizes={homepageImages.testimonials.sizes}
+                alt={homepageImages.testimonials.alt}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#123c45]/80 via-[#123c45]/15 to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6 text-white">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
+                  Client relationships
+                </p>
+                <p className="mt-2 text-2xl font-semibold">
+                  Built through meaningful work.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal className="text-white">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-peach)]">
+                Trusted by our clients
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">
+                Their experience says more than we can.
+              </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-white/75">
+                Feedback from organizations we’ve supported with consulting,
+                hiring, and team development.
+              </p>
+            </Reveal>
+          </div>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {testimonials.map((testimonial, index) => (
+              <Reveal
+                as="article"
+                key={testimonial.name}
+                delay={index * 0.08}
+                whileHover={{ y: -4 }}
+                className="flex flex-col rounded-2xl bg-white p-6 shadow-lg shadow-black/10 sm:p-7"
+              >
+                <Quote
+                  aria-hidden="true"
+                  className="mb-4 h-6 w-6 text-[var(--brand-orange)]"
+                />
+                <blockquote className="flex-grow text-sm leading-6 text-slate-600">
+                  {testimonial.quote}
+                </blockquote>
+                <div className="mt-6 border-t border-slate-100 pt-4">
+                  <p className="font-bold text-[var(--brand-deep-teal)]">
+                    {testimonial.name}
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    {testimonial.role}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              to="/testimonials"
+              className="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-[var(--brand-peach)]"
+            >
+              Read all testimonials
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section id="clients" className="bg-white py-16 sm:py-20">
+        <Container>
+          <Reveal className="text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
+              Our valued clients
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold text-[var(--brand-deep-teal)] sm:text-4xl">
+              Relationships across industries
+            </h2>
+          </Reveal>
+          <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            {clients.map((client, index) => (
+              <Reveal
+                key={client}
+                delay={(index % 5) * 0.04}
+                className="flex min-h-16 items-center justify-center rounded-xl border border-slate-100 bg-[var(--brand-paper)] px-3 py-4 text-center text-sm font-bold text-[var(--brand-deep-teal)] transition-colors hover:border-[var(--brand-orange)]/40 hover:text-[var(--brand-orange)] sm:text-base"
               >
                 {client}
-              </span>
+              </Reveal>
             ))}
           </div>
-        </div>
+          <div className="mt-8 text-center">
+            <Link
+              to="/clients"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-teal)] transition-colors hover:text-[var(--brand-orange)]"
+            >
+              View our clients
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-[var(--brand-peach)] py-12 sm:py-16">
+        <Container>
+          <div className="grid items-center gap-8 rounded-[1.75rem] bg-white/50 p-5 sm:p-8 md:grid-cols-[1.1fr_0.9fr] md:gap-10 lg:p-10">
+            <Reveal>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
+                Start a conversation
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight text-[var(--brand-deep-teal)] sm:text-4xl">
+                What challenge can we help you solve?
+              </h2>
+              <p className="mt-4 max-w-xl leading-7 text-slate-600">
+                Talk to our team about operational improvement or executive
+                search for your organization.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Button to="/contact">
+                  Contact HECTO GRO®
+                  <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+                </Button>
+                <a
+                  href={`tel:${siteConfig.contact.phoneHref}`}
+                  className="inline-flex items-center justify-center rounded-full px-5 py-3 font-semibold text-[var(--brand-deep-teal)] transition-colors hover:text-[var(--brand-orange)]"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </div>
+            </Reveal>
+            <Reveal
+              delay={0.1}
+              className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[var(--brand-teal)]"
+            >
+              <img
+                src={homepageImages.contact.src}
+                srcSet={homepageImages.contact.srcSet}
+                sizes={homepageImages.contact.sizes}
+                alt={homepageImages.contact.alt}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#123c45]/55 to-transparent" />
+            </Reveal>
+          </div>
+        </Container>
       </section>
     </div>
   );
-};
+}
 
 export default Home;
