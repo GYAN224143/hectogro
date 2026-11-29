@@ -62,11 +62,13 @@ function WhyChooseUs() {
   return (
     <>
       <PageBanner
+        variant="why"
         eyebrow="The HECTO GRO® difference"
         title="Experience that keeps solutions grounded."
         description="A trusted consulting partner combining manufacturing experience, practical recommendations, and a focus on lasting value."
         image={pageImages.whyChooseUs.banner}
         imageCaption="A practical perspective built through experience"
+        cta={{ to: "/contact", label: "Work with us" }}
       />
 
       <section className="bg-[var(--brand-teal)] py-8 text-white sm:py-10">

@@ -21,11 +21,13 @@ function Services() {
   return (
     <>
       <PageBanner
+        variant="services"
         eyebrow="What we do"
         title="Expertise for the work that matters."
         description="Focused support for manufacturing performance and the people who help organizations move forward."
         image={pageImages.services.banner}
         imageCaption="Experienced people, working toward practical outcomes"
+        cta={{ to: "/contact", label: "Discuss your needs" }}
       />
 
       <section className="bg-[var(--brand-paper)] py-16 sm:py-20 lg:py-24">

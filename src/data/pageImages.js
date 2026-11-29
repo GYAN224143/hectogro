@@ -6,7 +6,7 @@ const pageImages = {
     founder: homepageImages.hero,
   },
   services: {
-    banner: homepageImages.testimonials,
+    banner: homepageImages.manufacturing,
     manufacturing: homepageImages.manufacturing,
     executiveSearch: homepageImages.executiveSearch,
   },
@@ -23,7 +23,7 @@ const pageImages = {
     banner: homepageImages.testimonials,
   },
   clients: {
-    banner: homepageImages.contact,
+    banner: homepageImages.testimonials,
   },
 };
 

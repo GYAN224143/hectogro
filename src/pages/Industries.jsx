@@ -74,11 +74,13 @@ function Industries() {
   return (
     <>
       <PageBanner
+        variant="industries"
         eyebrow="Industry experience"
         title="Built around manufacturing."
         description="OEM and Tier 1 experience across a range of manufacturing processes and product types."
         image={pageImages.industries.banner}
         imageCaption="Manufacturing processes and products"
+        cta={{ to: "/services/manufacturing-consulting", label: "Manufacturing consulting" }}
       />
 
       <section className="bg-white py-12 sm:py-14">

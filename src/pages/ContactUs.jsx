@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Container from "../components/common/Container";
 import PageBanner from "../components/common/PageBanner";
 import Reveal from "../components/common/Reveal";
+import homepageImages from "../data/homepageImages";
 import siteConfig from "../data/siteConfig";
 
 function ContactUs() {
@@ -14,14 +15,15 @@ function ContactUs() {
     const name = formData.get("name");
     const email = formData.get("email");
     const message = formData.get("message");
+    const recipient = "gyanendra.me09@gmail.com";
     const subject = encodeURIComponent(`Website inquiry from ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\n${message}`,
     );
 
-    window.location.href = `mailto:${siteConfig.contact.emails[0]}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
     setStatus(
-      "Your email app should open with a drafted message. This form does not send data to a server.",
+      `Your email app will open with a drafted message addressed to ${recipient}.`,
     );
     event.currentTarget.reset();
   }
@@ -29,9 +31,12 @@ function ContactUs() {
   return (
     <>
       <PageBanner
+        variant="contact"
         eyebrow="Get in touch"
         title="Contact HECTO GRO®"
         description="Tell us a little about what you need, and we’ll help you find the right way forward."
+        image={homepageImages.contact}
+        imageCaption="Let’s start with what matters to your business"
       />
       <section className="bg-slate-50 py-16 sm:py-20">
         <Container>
@@ -46,7 +51,10 @@ function ContactUs() {
                 </p>
               </div>
               <div className="flex gap-4">
-                <Mail aria-hidden="true" className="mt-1 h-5 w-5 text-orange-500" />
+                <Mail
+                  aria-hidden="true"
+                  className="mt-1 h-5 w-5 text-orange-500"
+                />
                 <div>
                   <h3 className="font-semibold text-slate-900">Email</h3>
                   {siteConfig.contact.emails.map((email) => (
@@ -61,7 +69,10 @@ function ContactUs() {
                 </div>
               </div>
               <div className="flex gap-4">
-                <Phone aria-hidden="true" className="mt-1 h-5 w-5 text-orange-500" />
+                <Phone
+                  aria-hidden="true"
+                  className="mt-1 h-5 w-5 text-orange-500"
+                />
                 <div>
                   <h3 className="font-semibold text-slate-900">Phone</h3>
                   <a
@@ -73,7 +84,10 @@ function ContactUs() {
                 </div>
               </div>
               <div className="flex gap-4">
-                <MapPin aria-hidden="true" className="mt-1 h-5 w-5 text-orange-500" />
+                <MapPin
+                  aria-hidden="true"
+                  className="mt-1 h-5 w-5 text-orange-500"
+                />
                 <div>
                   <h3 className="font-semibold text-slate-900">
                     Registered address
@@ -97,8 +111,8 @@ function ContactUs() {
                 Send an inquiry
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                Submitting opens your email app with a prepared message. No
-                information is stored on this website.
+                Submitting opens your email app with a prepared message to
+                hectogro@gmail.com.
               </p>
               <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
                 <div>
@@ -152,7 +166,7 @@ function ContactUs() {
                   type="submit"
                   className="inline-flex items-center justify-center rounded-full bg-orange-500 px-6 py-3 font-semibold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
                 >
-                  Prepare email
+                  Send inquiry
                 </button>
                 {status && (
                   <p role="status" className="text-sm text-slate-600">

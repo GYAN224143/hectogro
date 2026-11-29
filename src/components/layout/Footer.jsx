@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Reveal from "../common/Reveal";
 import siteConfig from "../../data/siteConfig";
 
@@ -17,6 +17,36 @@ const quickLinks = [
 ];
 
 const copyrightYear = new Date().getFullYear();
+
+function FooterLink({ item }) {
+  const { pathname } = useLocation();
+  const isActive =
+    item.to === "/"
+      ? pathname === "/"
+      : item.to === "/services"
+        ? pathname === "/services" || pathname.startsWith("/services/")
+        : pathname === item.to;
+
+  return (
+    <Link
+      to={item.to}
+      aria-current={isActive ? "page" : undefined}
+      className={`group inline-flex items-center gap-2 transition-colors ${
+        isActive ? "text-orange-400" : "text-slate-300 hover:text-orange-400"
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`h-1.5 w-1.5 shrink-0 rounded-full transition-all ${
+          isActive
+            ? "scale-125 bg-orange-400 shadow-[0_0_8px_rgba(251,146,60,0.75)]"
+            : "bg-slate-600 group-hover:bg-orange-400"
+        }`}
+      />
+      <span>{item.label}</span>
+    </Link>
+  );
+}
 
 const Footer = () => {
   return (
@@ -64,12 +94,7 @@ const Footer = () => {
               <ul className="space-y-3">
                 {quickLinks.slice(0, 7).map((item) => (
                   <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="transition-colors hover:text-orange-400"
-                    >
-                      {item.label}
-                    </Link>
+                    <FooterLink item={item} />
                   </li>
                 ))}
               </ul>
@@ -83,12 +108,7 @@ const Footer = () => {
               <ul className="space-y-3">
                 {quickLinks.slice(7).map((item) => (
                   <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="transition-colors hover:text-orange-400"
-                    >
-                      {item.label}
-                    </Link>
+                    <FooterLink item={item} />
                   </li>
                 ))}
               </ul>

@@ -27,11 +27,13 @@ function AboutUs() {
   return (
     <>
       <PageBanner
+        variant="about"
         eyebrow="About HECTO GRO®"
         title="Practical experience. Purposeful improvement."
         description="An Indian consulting firm focused on operational efficiency and executive search, founded in 2021."
         image={pageImages.about.banner}
         imageCaption="Manufacturing experience at the heart of our work"
+        cta={{ to: "/why-choose-us", label: "Why HECTO GRO" }}
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">

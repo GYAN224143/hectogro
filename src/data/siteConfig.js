@@ -13,7 +13,7 @@ const siteConfig = {
     website: "http://www.hectogro.com",
   },
   whatsapp: {
-    phoneNumber: "91YOUR_PHONE_NUMBER",
+    phoneNumber: "919560556673",
     message:
       "Hi, I visited your website and would like to know more about your services.",
   },

@@ -2,10 +2,15 @@ import Container from "./Container";
 import PageBanner from "./PageBanner";
 import Reveal from "./Reveal";
 
-function LegalPage({ title, description, sections }) {
+function LegalPage({ title, description, sections, eyebrow = "Website information" }) {
   return (
     <>
-      <PageBanner eyebrow="Website information" title={title} description={description} />
+      <PageBanner
+        variant="legal"
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+      />
       <section className="bg-white py-12 sm:py-16">
         <Container>
           <Reveal

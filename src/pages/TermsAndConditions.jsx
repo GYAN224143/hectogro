@@ -62,6 +62,7 @@ function TermsAndConditions() {
       title="Terms & Conditions"
       description="The basic terms for accessing and using the HECTO GRO® website and its service information."
       sections={sections}
+      eyebrow=""
     />
   );
 }

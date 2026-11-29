@@ -81,10 +81,14 @@ const metrics = [
 function Home() {
   return (
     <div className="w-full overflow-hidden">
-      <section className="relative isolate bg-[var(--brand-paper)]">
+      <section className="relative isolate overflow-hidden bg-[var(--brand-paper)]">
         <div
           aria-hidden="true"
           className="absolute -right-36 -top-32 h-80 w-80 rounded-full bg-[var(--brand-peach)]/35"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-48 right-[30%] h-80 w-80 rounded-full bg-[var(--brand-teal)]/5 blur-3xl"
         />
         <Container className="relative z-10 py-14 sm:py-18 lg:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
@@ -161,7 +165,7 @@ function Home() {
                   </span>
                 </div>
               </div>
-              <div className="absolute -bottom-5 left-4 rounded-2xl border border-white/70 bg-white px-5 py-4 shadow-xl sm:-left-6 sm:bottom-8">
+              <div className="hero-float absolute -bottom-5 left-4 rounded-2xl border border-white/70 bg-white px-5 py-4 shadow-xl sm:-left-6 sm:bottom-8">
                 <p className="text-2xl font-bold text-[var(--brand-teal)]">
                   30+
                 </p>

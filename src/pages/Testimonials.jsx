@@ -53,11 +53,13 @@ function Testimonials() {
   return (
     <>
       <PageBanner
+        variant="testimonials"
         eyebrow="Client feedback"
         title="Results built on strong relationships."
         description="Experiences shared by organizations HECTO GRO® has supported through consulting, hiring, and team development."
         image={pageImages.testimonials.banner}
         imageCaption="Trusted relationships begin with listening"
+        cta={{ to: "/clients", label: "Meet our clients" }}
       />
 
       <section className="bg-[var(--brand-paper)] py-16 sm:py-20 lg:py-24">

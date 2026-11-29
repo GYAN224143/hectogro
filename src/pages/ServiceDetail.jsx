@@ -4,6 +4,7 @@ import Button from "../components/common/Button";
 import Container from "../components/common/Container";
 import PageBanner from "../components/common/PageBanner";
 import Reveal from "../components/common/Reveal";
+import pageImages from "../data/pageImages";
 import services from "../data/services";
 
 function ServiceDetail() {
@@ -17,9 +18,22 @@ function ServiceDetail() {
   return (
     <>
       <PageBanner
+        variant="detail"
         eyebrow="Service details"
         title={service.title}
         description={service.introduction}
+        image={
+          service.slug === "manufacturing-consulting"
+            ? pageImages.services.manufacturing
+            : pageImages.services.executiveSearch
+        }
+        imageCaption={
+          service.slug === "manufacturing-consulting"
+            ? "Practical improvements for manufacturing performance"
+            : "Connecting organizations with the right people"
+        }
+        parent={{ label: "Services", to: "/services" }}
+        cta={{ to: "/contact", label: "Discuss your requirements" }}
       />
       <section className="bg-white py-16 sm:py-20">
         <Container>

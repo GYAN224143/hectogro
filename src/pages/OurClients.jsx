@@ -27,11 +27,13 @@ function OurClients() {
   return (
     <>
       <PageBanner
+        variant="clients"
         eyebrow="Our valued clients"
         title="Relationships built on trust."
         description="Organizations that have worked with HECTO GRO® across consulting, training, and executive search."
         image={pageImages.clients.banner}
         imageCaption="Working together toward lasting improvement"
+        cta={{ to: "/contact", label: "Start a conversation" }}
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">
