@@ -7,8 +7,10 @@ import Home from "../pages/Home";
 import Industries from "../pages/Industries";
 import NotFound from "../pages/NotFound";
 import OurClients from "../pages/OurClients";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
 import ServiceDetail from "../pages/ServiceDetail";
 import Services from "../pages/Services";
+import TermsAndConditions from "../pages/TermsAndConditions";
 import Testimonials from "../pages/Testimonials";
 import WhyChooseUs from "../pages/WhyChooseUs";
 
@@ -41,6 +43,8 @@ function AppRoutes() {
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/clients" element={<OurClients />} />
           <Route path="/contact" element={<ContactUs />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/not-found" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

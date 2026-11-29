@@ -12,6 +12,8 @@ const quickLinks = [
   { label: "Testimonials", to: "/testimonials" },
   { label: "Our Clients", to: "/clients" },
   { label: "Contact Us", to: "/contact" },
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Terms & Conditions", to: "/terms-and-conditions" },
 ];
 
 const copyrightYear = new Date().getFullYear();
@@ -54,20 +56,43 @@ const Footer = () => {
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h4 className="text-white font-bold text-lg mb-6">Quick Links</h4>
-            <ul className="space-y-3">
-              {quickLinks.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="transition-colors hover:text-orange-400"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Quick Links & Useful Links */}
+          <div className="grid grid-cols-2 gap-6">
+            {/* Quick Links */}
+            <div>
+              <h4 className="text-white font-bold text-lg mb-6">Quick Links</h4>
+              <ul className="space-y-3">
+                {quickLinks.slice(0, 7).map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="transition-colors hover:text-orange-400"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Useful Links */}
+            <div>
+              <h4 className="text-white font-bold text-lg mb-6">
+                Useful Links
+              </h4>
+              <ul className="space-y-3">
+                {quickLinks.slice(7).map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="transition-colors hover:text-orange-400"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Contact Info */}
@@ -158,9 +183,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-800 text-center md:flex md:justify-between md:text-left text-sm text-slate-500">
-          <p>
-            &copy; {copyrightYear} HECTO GRO®. All rights reserved.
-          </p>
+          <p>&copy; {copyrightYear} HECTO GRO®. All rights reserved.</p>
           <p className="mt-2 md:mt-0">
             <a
               href={siteConfig.contact.website}

@@ -16,6 +16,8 @@ styling, and Motion for page and section transitions.
 - `/testimonials` — Client testimonials
 - `/clients` — Valued clients
 - `/contact` — Contact details and inquiry form
+- `/privacy-policy` — Website privacy information
+- `/terms-and-conditions` — Website terms of use
 
 The inquiry form validates its fields and opens a pre-filled email in the
 visitor's email application; it does not submit data to a backend.
