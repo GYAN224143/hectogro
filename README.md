@@ -19,8 +19,9 @@ styling, and Motion for page and section transitions.
 - `/privacy-policy` — Website privacy information
 - `/terms-and-conditions` — Website terms of use
 
-The inquiry form validates its fields and opens a pre-filled email in the
-visitor's email application; it does not submit data to a backend.
+The inquiry form sends submissions to `gyanendra.me09@gmail.com` through
+FormSubmit. The recipient must complete FormSubmit's one-time activation email
+before submissions can be delivered.
 
 ## Development
 

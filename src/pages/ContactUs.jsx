@@ -8,24 +8,50 @@ import siteConfig from "../data/siteConfig";
 
 function ContactUs() {
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const name = formData.get("name");
     const email = formData.get("email");
     const message = formData.get("message");
     const recipient = "gyanendra.me09@gmail.com";
-    const subject = encodeURIComponent(`Website inquiry from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    );
+    setIsSubmitting(true);
+    setStatus("");
 
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-    setStatus(
-      `Your email app will open with a drafted message addressed to ${recipient}.`,
-    );
-    event.currentTarget.reset();
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Website inquiry from ${name}`,
+          _replyto: email,
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok || result.success !== "true") {
+        throw new Error(result.message || "The email service rejected the inquiry.");
+      }
+
+      setStatus("Your inquiry was sent successfully. Thank you for contacting us.");
+      form.reset();
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      setStatus(
+        `We couldn't send your inquiry. Please try again or email ${recipient} directly.`,
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -111,8 +137,7 @@ function ContactUs() {
                 Send an inquiry
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                Submitting opens your email app with a prepared message to
-                hectogro@gmail.com.
+                Send us a message and we’ll get back to you as soon as possible.
               </p>
               <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
                 <div>
@@ -164,9 +189,10 @@ function ContactUs() {
                 </div>
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="inline-flex items-center justify-center rounded-full bg-orange-500 px-6 py-3 font-semibold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
                 >
-                  Send inquiry
+                  {isSubmitting ? "Sending..." : "Send inquiry"}
                 </button>
                 {status && (
                   <p role="status" className="text-sm text-slate-600">
