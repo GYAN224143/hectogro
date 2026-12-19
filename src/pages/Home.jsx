@@ -16,6 +16,7 @@ import Button from "../components/common/Button";
 import Container from "../components/common/Container";
 import Reveal from "../components/common/Reveal";
 import homepageImages from "../data/homepageImages";
+import industrialImages from "../data/industrialImages";
 import services from "../data/services";
 import siteConfig from "../data/siteConfig";
 
@@ -52,24 +53,6 @@ const testimonials = [
     name: "Deepak Upreti",
     role: "Director, India Operation TCCI Manufacturing India",
   },
-];
-
-const clients = [
-  "TCCI",
-  "JSTI",
-  "NBC (CK Birla)",
-  "ALP Overseas",
-  "Beam Infotech",
-  "ARK",
-  "Knorr-Bremse",
-  "Sandhar",
-  "Amo",
-  "Motherson",
-  "Trendzlink",
-  "Sujan Group",
-  "Mahavir",
-  "Sigma Materials",
-  "Sona Mandhira",
 ];
 
 const metrics = [
@@ -265,7 +248,10 @@ function Home() {
         </Container>
       </section>
 
-      <section id="services" className="bg-[var(--brand-paper)] py-16 sm:py-20 lg:py-24">
+      <section
+        id="services"
+        className="bg-[var(--brand-paper)] py-16 sm:py-20 lg:py-24"
+      >
         <Container>
           <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
@@ -302,7 +288,9 @@ function Home() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#123c45]/65 via-transparent to-transparent" />
                     <span className="absolute bottom-5 left-6 rounded-full border border-white/50 bg-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                      {index === 0 ? "Operational improvement" : "Executive search"}
+                      {index === 0
+                        ? "Operational improvement"
+                        : "Executive search"}
                     </span>
                   </div>
                   <div className="p-6 sm:p-8">
@@ -418,7 +406,10 @@ function Home() {
         </Container>
       </section>
 
-      <section id="testimonials" className="bg-[var(--brand-deep-teal)] py-16 sm:py-20 lg:py-24">
+      <section
+        id="testimonials"
+        className="bg-[var(--brand-deep-teal)] py-16 sm:py-20 lg:py-24"
+      >
         <Container>
           <div className="grid items-center gap-8 md:grid-cols-[0.75fr_1.25fr]">
             <Reveal
@@ -506,13 +497,18 @@ function Home() {
             </h2>
           </Reveal>
           <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-            {clients.map((client, index) => (
+            {industrialImages.map((image, index) => (
               <Reveal
-                key={client}
+                key={image}
                 delay={(index % 5) * 0.04}
-                className="flex min-h-16 items-center justify-center rounded-xl border border-slate-100 bg-[var(--brand-paper)] px-3 py-4 text-center text-sm font-bold text-[var(--brand-deep-teal)] transition-colors hover:border-[var(--brand-orange)]/40 hover:text-[var(--brand-orange)] sm:text-base"
+                className="overflow-hidden rounded-xl border border-slate-100 flex items-center justify-center bg-white p-4 shadow-sm transition-shadow hover:shadow-lg"
               >
-                {client}
+                <img
+                  src={image}
+                  alt={`Manufacturing industry example ${index + 1}`}
+                  loading="lazy"
+                  className=" w-full h-auto object-cover"
+                />
               </Reveal>
             ))}
           </div>
