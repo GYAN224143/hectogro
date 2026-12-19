@@ -4,6 +4,7 @@ import Container from "../components/common/Container";
 import PageBanner from "../components/common/PageBanner";
 import Reveal from "../components/common/Reveal";
 import pageImages from "../data/pageImages";
+import FounderImg from "../assets/Puneet Mehendiratta.jpg";
 
 const values = [
   {
@@ -18,7 +19,8 @@ const values = [
   },
   {
     title: "Practical solutions",
-    description: "Recommend the right solution for the challenge and timeframe.",
+    description:
+      "Recommend the right solution for the challenge and timeframe.",
     Icon: Compass,
   },
 ];
@@ -137,16 +139,18 @@ function AboutUs() {
             >
               <div className="aspect-[4/3]">
                 <img
-                  src={pageImages.about.founder.src}
-                  srcSet={pageImages.about.founder.srcSet}
+                  src={FounderImg}
+                  srcSet={FounderImg}
                   sizes={pageImages.about.founder.sizes}
-                  alt={pageImages.about.founder.alt}
+                  alt="Puneet Mehendiratta"
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
               <div className="absolute bottom-5 left-5 rounded-xl bg-white/95 px-4 py-3 shadow-lg sm:bottom-7 sm:left-7">
-                <p className="text-2xl font-bold text-[var(--brand-teal)]">30+</p>
+                <p className="text-2xl font-bold text-[var(--brand-teal)]">
+                  30+
+                </p>
                 <p className="text-xs font-medium text-slate-600">
                   years in manufacturing
                 </p>
@@ -170,8 +174,8 @@ function AboutUs() {
               </p>
               <p className="mt-4 leading-7 text-slate-600">
                 His career includes senior positions at Continental Engines,
-                Hero Honda Motors, Subros, Trelleborg, Schaeffler (FAG), Calsonic
-                Kansei Motherson, and other organizations.
+                Hero Honda Motors, Subros, Trelleborg, Schaeffler (FAG),
+                Calsonic Kansei Motherson, and other organizations.
               </p>
             </Reveal>
           </div>
