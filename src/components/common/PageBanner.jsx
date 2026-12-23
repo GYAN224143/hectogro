@@ -18,7 +18,10 @@ const treatments = {
 
 function Breadcrumbs({ title, parent, inverse = false }) {
   return (
-    <nav aria-label="Breadcrumb" className={`mb-7 text-sm ${inverse ? "text-white/75" : "text-slate-500"}`}>
+    <nav
+      aria-label="Breadcrumb"
+      className={`mb-7 text-sm ${inverse ? "text-white/75" : "text-slate-500"}`}
+    >
       <ol className="flex flex-wrap items-center gap-2">
         <li>
           <Link
@@ -42,7 +45,12 @@ function Breadcrumbs({ title, parent, inverse = false }) {
           </>
         )}
         <li aria-hidden="true">/</li>
-        <li aria-current="page" className={inverse ? "text-white" : "font-medium text-[var(--brand-deep-teal)]"}>
+        <li
+          aria-current="page"
+          className={
+            inverse ? "text-white" : "font-medium text-[var(--brand-deep-teal)]"
+          }
+        >
           {title}
         </li>
       </ol>
@@ -94,7 +102,7 @@ function HeroImage({ image, caption, immersive = false }) {
 }
 
 function PageBanner({
-  eyebrow = "HECTO GRO®",
+  eyebrow = "HECTOGRO®",
   title,
   description,
   image,
@@ -114,15 +122,15 @@ function PageBanner({
         immersive ? "bg-[var(--brand-deep-teal)] text-white" : background
       }`}
     >
-      {image && immersive && (
-        <HeroImage image={image} immersive />
-      )}
+      {image && immersive && <HeroImage image={image} immersive />}
       {!immersive && (
         <>
           <div
             aria-hidden="true"
             className={`absolute -right-32 -top-32 h-72 w-72 rounded-full ${
-              contact ? "bg-[var(--brand-teal)]/10" : "bg-[var(--brand-peach)]/35"
+              contact
+                ? "bg-[var(--brand-teal)]/10"
+                : "bg-[var(--brand-peach)]/35"
             }`}
           />
           <div
@@ -143,19 +151,28 @@ function PageBanner({
                   : ""
           }`}
         >
-          <Reveal animateOnLoad className={immersive ? "max-w-2xl" : "max-w-2xl"}>
+          <Reveal
+            animateOnLoad
+            className={immersive ? "max-w-2xl" : "max-w-2xl"}
+          >
             <Breadcrumbs title={title} parent={parent} inverse={immersive} />
             {eyebrow && (
-              <p className={`mb-4 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] sm:text-sm ${immersive ? "text-[var(--brand-peach)]" : "text-[var(--brand-teal)]"}`}>
+              <p
+                className={`mb-4 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] sm:text-sm ${immersive ? "text-[var(--brand-peach)]" : "text-[var(--brand-teal)]"}`}
+              >
                 <span className="h-px w-8 bg-[var(--brand-orange)]" />
                 {eyebrow}
               </p>
             )}
-            <h1 className={`text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.5rem] ${immersive ? "text-white" : "text-[var(--brand-deep-teal)]"}`}>
+            <h1
+              className={`text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.5rem] ${immersive ? "text-white" : "text-[var(--brand-deep-teal)]"}`}
+            >
               {title}
             </h1>
             {description && (
-              <p className={`mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8 ${immersive ? "text-white/80" : "text-slate-600"}`}>
+              <p
+                className={`mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8 ${immersive ? "text-white/80" : "text-slate-600"}`}
+              >
                 {description}
               </p>
             )}

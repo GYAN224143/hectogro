@@ -92,18 +92,10 @@ const Footer = () => {
               >
                 <FaInstagram className="h-6 w-6" aria-hidden="true" />
               </span>
-              <span
-                role="img"
-                aria-label="Facebook"
-                className="text-slate-400"
-              >
+              <span role="img" aria-label="Facebook" className="text-slate-400">
                 <FaFacebookF className="h-6 w-6" aria-hidden="true" />
               </span>
-              <span
-                role="img"
-                aria-label="Twitter"
-                className="text-slate-400"
-              >
+              <span role="img" aria-label="Twitter" className="text-slate-400">
                 <FaTwitter className="h-6 w-6" aria-hidden="true" />
               </span>
             </div>
@@ -164,7 +156,7 @@ const Footer = () => {
                   />
                 </svg>
                 <span>
-                  <strong>Regd Address:</strong>
+                  <strong>Regd office:</strong>
                   <br />
                   {siteConfig.contact.address.map((line) => (
                     <React.Fragment key={line}>
@@ -227,7 +219,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-800 text-center md:flex md:justify-between md:text-left text-sm text-slate-500">
-          <p>&copy; {copyrightYear} HECTO GRO®. All rights reserved.</p>
+          <p>&copy; {copyrightYear} HECTOGRO®. All rights reserved.</p>
           <p className="mt-2 md:mt-0">
             <a
               href={siteConfig.contact.website}

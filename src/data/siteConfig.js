@@ -1,5 +1,5 @@
 const siteConfig = {
-  name: "HECTO GRO®",
+  name: "HECTOGRO®",
   contact: {
     address: [
       "J 49, Sector Gamma 2",

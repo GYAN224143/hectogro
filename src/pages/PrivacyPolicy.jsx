@@ -54,7 +54,7 @@ function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      description="How HECTO GRO® handles information when you browse the website or get in touch about our services."
+      description="How HECTOGRO® handles information when you browse the website or get in touch about our services."
       sections={sections}
     />
   );

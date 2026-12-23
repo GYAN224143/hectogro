@@ -13,7 +13,7 @@ function OurClients() {
         variant="clients"
         eyebrow="Our valued clients"
         title="Relationships built on trust."
-        description="Organizations that have worked with HECTO GRO® across consulting, training, and executive search."
+        description="Organizations that have worked with HECTOGRO® across consulting, training, and executive search."
         image={pageImages.clients.banner}
         imageCaption="Working together toward lasting improvement"
         cta={{ to: "/contact", label: "Start a conversation" }}
@@ -31,7 +31,7 @@ function OurClients() {
               </h2>
               <p className="mt-4 leading-7 text-slate-600">
                 We appreciate the organizations that have placed their trust in
-                HECTO GRO®.
+                HECTOGRO®.
               </p>
             </Reveal>
           </div>

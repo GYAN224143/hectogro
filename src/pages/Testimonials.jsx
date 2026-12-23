@@ -14,7 +14,7 @@ const testimonials = [
   },
   {
     quote:
-      "A training session full with fun and enjoyment has ultimately resulted into augmented cohesiveness among our team members. Thanks, HECTO GRO for organizing such a great session.",
+      "A training session full with fun and enjoyment has ultimately resulted into augmented cohesiveness among our team members. Thanks, HECTOGRO for organizing such a great session.",
     name: "Deepak Upreti",
     role: "Director, India Operation",
     company: "TCCI Manufacturing India",
@@ -56,7 +56,7 @@ function Testimonials() {
         variant="testimonials"
         eyebrow="Client feedback"
         title="Results built on strong relationships."
-        description="Experiences shared by organizations HECTO GRO® has supported through consulting, hiring, and team development."
+        description="Experiences shared by organizations HECTOGRO® has supported through consulting, hiring, and team development."
         image={pageImages.testimonials.banner}
         imageCaption="Trusted relationships begin with listening"
         cta={{ to: "/clients", label: "Meet our clients" }}

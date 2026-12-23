@@ -75,7 +75,7 @@ function ServiceDetail() {
                 Discuss your requirements with us
               </h2>
               <p className="mt-3 leading-relaxed text-slate-300">
-                Contact HECTO GRO® to discuss your organization’s needs and
+                Contact HECTOGRO® to discuss your organization’s needs and
                 explore the right next step.
               </p>
               <Button to="/contact" className="mt-6">

@@ -15,7 +15,10 @@ function NotFound() {
           <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-500">
             <ol className="flex justify-center gap-2">
               <li>
-                <Link to="/" className="transition-colors hover:text-[var(--brand-orange)]">
+                <Link
+                  to="/"
+                  className="transition-colors hover:text-[var(--brand-orange)]"
+                >
                   Home
                 </Link>
               </li>
@@ -24,7 +27,7 @@ function NotFound() {
             </ol>
           </nav>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-teal)]">
-            HECTO GRO® · 404
+            HECTOGRO® · 404
           </p>
           <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-[var(--brand-deep-teal)] sm:text-5xl">
             This page isn’t here

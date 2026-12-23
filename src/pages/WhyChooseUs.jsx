@@ -54,7 +54,7 @@ const reasons = [
 
 const proofPoints = [
   { value: "30+", label: "years of the founder’s manufacturing experience" },
-  { value: "2021", label: "year HECTO GRO® was founded" },
+  { value: "2021", label: "year HECTOGRO® was founded" },
   { value: "5", label: "states served through client engagements" },
 ];
 
@@ -63,7 +63,7 @@ function WhyChooseUs() {
     <>
       <PageBanner
         variant="why"
-        eyebrow="The HECTO GRO® difference"
+        eyebrow="The HECTOGRO® difference"
         title="Experience that keeps solutions grounded."
         description="A trusted consulting partner combining manufacturing experience, practical recommendations, and a focus on lasting value."
         image={pageImages.whyChooseUs.banner}
@@ -102,7 +102,7 @@ function WhyChooseUs() {
               The strengths behind our work
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              HECTO GRO® combines practical manufacturing knowledge with a
+              HECTOGRO® combines practical manufacturing knowledge with a
               reliable, client-focused approach.
             </p>
           </Reveal>
@@ -148,12 +148,13 @@ function WhyChooseUs() {
                 A reliable partner
               </p>
               <h2 className="mt-3 text-2xl font-semibold leading-tight text-[var(--brand-deep-teal)] sm:text-3xl">
-                We start with the challenge, then work toward the right solution.
+                We start with the challenge, then work toward the right
+                solution.
               </h2>
               <p className="mt-4 leading-7 text-slate-600">
-                Our mission is to recommend and provide optimal solutions
-                within a set time frame for key production, quality,
-                maintenance, and HR challenges.
+                Our mission is to recommend and provide optimal solutions within
+                a set time frame for key production, quality, maintenance, and
+                HR challenges.
               </p>
               <Button to="/contact" className="mt-6">
                 Talk to our team

@@ -25,20 +25,20 @@ const sections = [
   {
     title: "Website content and intellectual property",
     paragraphs: [
-      "Unless stated otherwise, the website’s text, branding, design, and other original materials belong to HECTO GRO® or are used with permission. You may view and use the website for personal or internal business reference. You must not copy, republish, commercially exploit, or misrepresent website materials without prior permission, except where applicable law allows.",
+      "Unless stated otherwise, the website’s text, branding, design, and other original materials belong to HECTOGRO® or are used with permission. You may view and use the website for personal or internal business reference. You must not copy, republish, commercially exploit, or misrepresent website materials without prior permission, except where applicable law allows.",
     ],
   },
   {
     title: "Third-party websites and services",
     paragraphs: [
-      "This website may link to third-party services, including LinkedIn, WhatsApp, email providers, and externally hosted images. These services are not controlled by HECTO GRO®. Their content, availability, terms, and privacy practices are their own, and following a link is at your discretion.",
+      "This website may link to third-party services, including LinkedIn, WhatsApp, email providers, and externally hosted images. These services are not controlled by HECTOGRO®. Their content, availability, terms, and privacy practices are their own, and following a link is at your discretion.",
     ],
   },
   {
     title: "Availability and liability",
     paragraphs: [
       "We make reasonable efforts to keep the website available and its information current, but do not guarantee uninterrupted access, error-free operation, or that all information is complete or up to date.",
-      "To the extent permitted by applicable law, HECTO GRO® is not liable for indirect or consequential loss arising from use of, or inability to use, this informational website. Nothing in these terms limits liability where it cannot lawfully be limited.",
+      "To the extent permitted by applicable law, HECTOGRO® is not liable for indirect or consequential loss arising from use of, or inability to use, this informational website. Nothing in these terms limits liability where it cannot lawfully be limited.",
     ],
   },
   {
@@ -60,7 +60,7 @@ function TermsAndConditions() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      description="The basic terms for accessing and using the HECTO GRO® website and its service information."
+      description="The basic terms for accessing and using the HECTOGRO® website and its service information."
       sections={sections}
       eyebrow=""
     />

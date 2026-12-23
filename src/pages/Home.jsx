@@ -19,6 +19,7 @@ import homepageImages from "../data/homepageImages";
 import industrialImages from "../data/industrialImages";
 import services from "../data/services";
 import siteConfig from "../data/siteConfig";
+import HeroImages from "../assets/newImages/hero-banner.jpg";
 
 const serviceImages = {
   "manufacturing-consulting": homepageImages.manufacturing,
@@ -49,7 +50,7 @@ const testimonials = [
   },
   {
     quote:
-      "A training session full with fun and enjoyment has ultimately resulted into augmented cohesiveness among our team members. Thanks, HECTO GRO for organizing such a great session.",
+      "A training session full with fun and enjoyment has ultimately resulted into augmented cohesiveness among our team members. Thanks, HECTOGRO for organizing such a great session.",
     name: "Deepak Upreti",
     role: "Director, India Operation TCCI Manufacturing India",
   },
@@ -57,7 +58,7 @@ const testimonials = [
 
 const metrics = [
   { value: "30+", label: "years of the founder’s manufacturing experience" },
-  { value: "2021", label: "year HECTO GRO® was founded" },
+  { value: "2021", label: "year HECTOGRO® was founded" },
   { value: "5", label: "states served through client engagements" },
 ];
 
@@ -87,9 +88,9 @@ function Home() {
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-                HECTO GRO® helps organizations improve operational efficiency
-                and find talent for key roles through manufacturing consulting
-                and executive search.
+                HECTOGRO® helps organizations improve operational efficiency and
+                find talent for key roles through manufacturing consulting and
+                executive search.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button to="/services">
@@ -126,8 +127,8 @@ function Home() {
             >
               <div className="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-[var(--brand-teal)] shadow-2xl shadow-[var(--brand-deep-teal)]/15 sm:aspect-[1.08/1]">
                 <img
-                  src={homepageImages.hero.src}
-                  srcSet={homepageImages.hero.srcSet}
+                  src={HeroImages}
+                  srcSet={HeroImages}
                   sizes={homepageImages.hero.sizes}
                   alt={homepageImages.hero.alt}
                   fetchPriority="high"
@@ -137,11 +138,11 @@ function Home() {
                 <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-white sm:bottom-8 sm:left-8 sm:right-8">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
-                      HECTO GRO®
+                      HECTOGRO®
                     </p>
-                    <p className="mt-1 text-xl font-semibold sm:text-2xl">
+                    {/* <p className="mt-1 text-xl font-semibold sm:text-2xl">
                       Experience that moves work forward.
-                    </p>
+                    </p> */}
                   </div>
                   <span className="hidden rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm backdrop-blur-md sm:inline-block">
                     Operations · Quality · People
@@ -166,7 +167,7 @@ function Home() {
       </section>
 
       <section
-        aria-label="HECTO GRO at a glance"
+        aria-label="HECTOGRO at a glance"
         className="bg-[var(--brand-teal)] py-8 text-white sm:py-10"
       >
         <Container>
@@ -216,13 +217,13 @@ function Home() {
 
             <Reveal className="order-1 lg:order-2">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
-                About HECTO GRO®
+                About HECTOGRO®
               </p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight text-[var(--brand-deep-teal)] sm:text-4xl">
                 Deep manufacturing knowledge. A practical point of view.
               </h2>
               <p className="mt-5 leading-7 text-slate-600">
-                Founded in 2021, HECTO GRO® is a consulting firm focused on
+                Founded in 2021, HECTOGRO® is a consulting firm focused on
                 boosting operational efficiency and supporting organizations
                 with executive search for key roles.
               </p>
@@ -367,7 +368,7 @@ function Home() {
             <div>
               <Reveal>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-orange)]">
-                  Why HECTO GRO®
+                  Why HECTOGRO®
                 </p>
                 <h2 className="mt-3 text-3xl font-semibold leading-tight text-[var(--brand-deep-teal)] sm:text-4xl">
                   Experience that keeps the solution grounded.
@@ -540,7 +541,7 @@ function Home() {
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Button to="/contact">
-                  Contact HECTO GRO®
+                  Contact HECTOGRO®
                   <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
                 </Button>
                 <a

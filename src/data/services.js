@@ -5,7 +5,7 @@ const services = [
     summary:
       "Practical consulting focused on improving production and quality performance.",
     introduction:
-      "HECTO GRO® works with manufacturing organizations on operational challenges across production and quality.",
+      "HECTOGRO® works with manufacturing organizations on operational challenges across production and quality.",
     capabilities: [
       {
         title: "Production",
@@ -25,11 +25,12 @@ const services = [
     summary:
       "Executive search and placement for professionals across experience levels and functions.",
     introduction:
-      "HECTO GRO® supports hiring for professional roles across the automotive, industrial, and electronics sectors.",
+      "HECTOGRO® supports hiring for professional roles across the automotive, industrial, and electronics sectors.",
     capabilities: [
       {
         title: "Professional experience",
-        description: "Candidates with 3 to 30 years of experience across functions.",
+        description:
+          "Candidates with 3 to 30 years of experience across functions.",
       },
       {
         title: "Industry focus",
@@ -41,7 +42,8 @@ const services = [
       },
       {
         title: "Candidate reach",
-        description: "Candidates from across India, serving clients in 5 states.",
+        description:
+          "Candidates from across India, serving clients in 5 states.",
       },
     ],
   },

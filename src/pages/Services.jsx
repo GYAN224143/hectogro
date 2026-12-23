@@ -41,7 +41,7 @@ function Services() {
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
               From production and quality improvement to executive search,
-              HECTO GRO® works with the needs you bring.
+              HECTOGRO® works with the needs you bring.
             </p>
           </Reveal>
 
@@ -72,7 +72,9 @@ function Services() {
                       <Icon aria-hidden="true" className="h-6 w-6" />
                     </span>
                     <span className="absolute bottom-6 left-[4.5rem] text-sm font-semibold text-white">
-                      {index === 0 ? "Operational improvement" : "Executive search"}
+                      {index === 0
+                        ? "Operational improvement"
+                        : "Executive search"}
                     </span>
                   </div>
                   <div className="p-6 sm:p-8">

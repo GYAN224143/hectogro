@@ -27,7 +27,7 @@ function Header() {
         <div className="flex h-20 items-center justify-between">
           <Link
             to="/"
-            aria-label="HECTO GRO home"
+            aria-label="HECTOGRO home"
             onClick={closeMenu}
             className="shrink-0 rounded-sm text-3xl font-extrabold tracking-tighter text-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
           >
@@ -53,7 +53,11 @@ function Header() {
                       <motion.span
                         layoutId="desktop-active-navigation"
                         className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-orange-500"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 32,
+                        }}
                       />
                     )}
                   </>
@@ -75,7 +79,9 @@ function Header() {
 
           <button
             type="button"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
@@ -90,7 +96,11 @@ function Header() {
                 transition={{ duration: 0.16 }}
                 className="flex"
               >
-                {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+                {menuOpen ? (
+                  <X aria-hidden="true" />
+                ) : (
+                  <Menu aria-hidden="true" />
+                )}
               </motion.span>
             </AnimatePresence>
           </button>

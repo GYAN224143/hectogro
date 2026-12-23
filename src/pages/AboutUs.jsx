@@ -5,6 +5,7 @@ import PageBanner from "../components/common/PageBanner";
 import Reveal from "../components/common/Reveal";
 import pageImages from "../data/pageImages";
 import FounderImg from "../assets/Puneet Mehendiratta.jpg";
+import HeroAbout from "../assets/newImages/ABOUT_PAGE_BANNER.jpg";
 
 const values = [
   {
@@ -30,12 +31,12 @@ function AboutUs() {
     <>
       <PageBanner
         variant="about"
-        eyebrow="About HECTO GRO®"
+        eyebrow="About HECTOGRO®"
         title="Practical experience. Purposeful improvement."
         description="An Indian consulting firm focused on operational efficiency and executive search, founded in 2021."
-        image={pageImages.about.banner}
+        image={HeroAbout}
         imageCaption="Manufacturing experience at the heart of our work"
-        cta={{ to: "/why-choose-us", label: "Why HECTO GRO" }}
+        cta={{ to: "/why-choose-us", label: "Why HECTOGRO" }}
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">
@@ -49,7 +50,7 @@ function AboutUs() {
                 Unlocking potential, delivering results.
               </h2>
               <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-                HECTO GRO® was founded to help organizations address important
+                HECTOGRO® was founded to help organizations address important
                 challenges in production, quality, maintenance, and HR. We bring
                 management and manufacturing experience to practical consulting
                 and executive search assignments.

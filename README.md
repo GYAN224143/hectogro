@@ -1,6 +1,6 @@
-# HECTO GRO® Website
+# HECTOGRO® Website
 
-Responsive React and Vite website for HECTO GRO®, styled to match the supplied
+Responsive React and Vite website for HECTOGRO®, styled to match the supplied
 brand reference. The site uses React Router for page navigation, Tailwind CSS for
 styling, and Motion for page and section transitions.
 

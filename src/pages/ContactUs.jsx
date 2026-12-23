@@ -39,10 +39,14 @@ function ContactUs() {
       const result = await response.json();
 
       if (!response.ok || result.success !== "true") {
-        throw new Error(result.message || "The email service rejected the inquiry.");
+        throw new Error(
+          result.message || "The email service rejected the inquiry.",
+        );
       }
 
-      setStatus("Your inquiry was sent successfully. Thank you for contacting us.");
+      setStatus(
+        "Your inquiry was sent successfully. Thank you for contacting us.",
+      );
       form.reset();
     } catch (error) {
       console.error("Contact form submission failed:", error);
@@ -59,7 +63,7 @@ function ContactUs() {
       <PageBanner
         variant="contact"
         eyebrow="Get in touch"
-        title="Contact HECTO GRO®"
+        title="Contact HECTOGRO®"
         description="Tell us a little about what you need, and we’ll help you find the right way forward."
         image={homepageImages.contact}
         imageCaption="Let’s start with what matters to your business"
