@@ -43,13 +43,13 @@ function OurClients() {
                 key={image}
                 delay={(index % 5) * 0.045}
                 whileHover={{ y: -3 }}
-                className="overflow-hidden rounded-2xl border border-slate-100 bg-[var(--brand-paper)] shadow-sm transition-shadow hover:shadow-md"
+                className="overflow-hidden rounded-xl border border-slate-100 flex items-center justify-center bg-white p-4 shadow-sm transition-shadow hover:shadow-lg"
               >
                 <img
                   src={image}
                   alt={`Manufacturing industry example ${index + 1}`}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="h-auto w-full object-cover"
                 />
               </Reveal>
             ))}

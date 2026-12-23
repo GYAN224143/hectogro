@@ -1,43 +1,98 @@
-function unsplashImage(photoId, alt) {
-  const imageAtWidth = (width) =>
-    `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`;
+import hero from "../assets/newImages/hero-banner.jpg";
+import about from "../assets/newImages/Why HECTO HOME.jpg";
+import homeManufacturing from "../assets/newImages/Deep manufacturing home.jpg";
+import manufacturing from "../assets/newImages/Manufacturing Consulting.jpg";
+import executiveSearch from "../assets/newImages/Executive Search & Placement.jpg";
+import whyChooseUs from "../assets/newImages/WHY CHOOSE  US PAGE A reliable partner.jpg";
+import testimonials from "../assets/newImages/Trusted by our clients.jpg";
+import contact from "../assets/newImages/Start a conversation HOME.jpg";
+import contactBanner from "../assets/newImages/CONTACT PAGE BANNER.jpg";
+import aboutBanner from "../assets/newImages/ABOUT_PAGE_BANNER.jpg";
+import founder from "../assets/newImages/Puneet Mehendiratta ABOUT.jpg";
+import servicesBanner from "../assets/newImages/SERVICES BANNER.jpg";
+import industriesBanner from "../assets/newImages/Industry PAGE BANNER.jpg";
+import processes from "../assets/newImages/_Process types Industry.jpg";
+import products from "../assets/newImages/_Product types Industry.jpg";
+import whyChooseUsBanner from "../assets/newImages/WHY CHOOSE  US PAGE BANNER.jpg";
+import testimonialsBanner from "../assets/newImages/TESTOMONIAL PAGE BANNER.jpg";
+import clientsBanner from "../assets/newImages/CLIENT PAGE BANNER.jpg";
 
-  return {
-    src: imageAtWidth(1000),
-    srcSet: `${imageAtWidth(480)} 480w, ${imageAtWidth(900)} 900w, ${imageAtWidth(1500)} 1500w`,
-    sizes: "(max-width: 768px) 100vw, 50vw",
-    alt,
-  };
+function localImage(src, alt) {
+  return { src, alt };
 }
 
 const homepageImages = {
-  hero: unsplashImage(
-    "photo-1581091226825-a6a2a5aee158",
-    "Engineer working at precision equipment in a bright manufacturing workspace",
+  hero: localImage(
+    hero,
+    "Manufacturing experience at HECTOGRO",
   ),
-  about: unsplashImage(
-    "photo-1581092160562-40aa08e78837",
-    "Engineer reviewing technical drawings and production plans",
+  about: localImage(
+    about,
+    "HECTOGRO's manufacturing consulting experience",
   ),
-  manufacturing: unsplashImage(
-    "photo-1581092580497-e0d23cbdf1dc",
-    "Digital manufacturing floor plan displayed for operational review",
+  manufacturing: localImage(
+    manufacturing,
+    "Manufacturing consulting",
   ),
-  executiveSearch: unsplashImage(
-    "photo-1521737711867-e3b97375f902",
-    "Professionals collaborating around a worktable",
+  homeManufacturing: localImage(
+    homeManufacturing,
+    "Deep manufacturing expertise",
   ),
-  whyChooseUs: unsplashImage(
-    "photo-1581091226825-a6a2a5aee158",
-    "Manufacturing engineer focused on equipment and process work",
+  executiveSearch: localImage(
+    executiveSearch,
+    "Executive search and placement",
   ),
-  testimonials: unsplashImage(
-    "photo-1551836022-d5d88e9218df",
-    "Business professionals meeting to discuss a project",
+  whyChooseUs: localImage(
+    whyChooseUs,
+    "A reliable partner for manufacturing improvement",
   ),
-  contact: unsplashImage(
-    "photo-1521737711867-e3b97375f902",
-    "Colleagues working together in a professional setting",
+  testimonials: localImage(
+    testimonials,
+    "Trusted by our clients",
+  ),
+  contact: localImage(
+    contact,
+    "Start a conversation with HECTOGRO",
+  ),
+  contactBanner: localImage(
+    contactBanner,
+    "Contact HECTOGRO",
+  ),
+  aboutBanner: localImage(
+    aboutBanner,
+    "About HECTOGRO",
+  ),
+  founder: localImage(
+    founder,
+    "Puneet Mehendiratta",
+  ),
+  servicesBanner: localImage(
+    servicesBanner,
+    "HECTOGRO services",
+  ),
+  industriesBanner: localImage(
+    industriesBanner,
+    "HECTOGRO industry experience",
+  ),
+  processes: localImage(
+    processes,
+    "Manufacturing process types",
+  ),
+  products: localImage(
+    products,
+    "Manufacturing product types",
+  ),
+  whyChooseUsBanner: localImage(
+    whyChooseUsBanner,
+    "Why choose HECTOGRO",
+  ),
+  testimonialsBanner: localImage(
+    testimonialsBanner,
+    "HECTOGRO client testimonials",
+  ),
+  clientsBanner: localImage(
+    clientsBanner,
+    "HECTOGRO clients",
   ),
 };
 

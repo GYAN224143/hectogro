@@ -156,7 +156,7 @@ const Footer = () => {
                   />
                 </svg>
                 <span>
-                  <strong>Regd office:</strong>
+                  <strong>Registered office:</strong>
                   <br />
                   {siteConfig.contact.address.map((line) => (
                     <React.Fragment key={line}>

@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Container from "../components/common/Container";
 import PageBanner from "../components/common/PageBanner";
 import Reveal from "../components/common/Reveal";
-import homepageImages from "../data/homepageImages";
+import pageImages from "../data/pageImages";
 import siteConfig from "../data/siteConfig";
 
 function ContactUs() {
@@ -65,7 +65,7 @@ function ContactUs() {
         eyebrow="Get in touch"
         title="Contact HECTOGRO®"
         description="Tell us a little about what you need, and we’ll help you find the right way forward."
-        image={homepageImages.contact}
+        image={pageImages.contact.banner}
         imageCaption="Let’s start with what matters to your business"
       />
       <section className="bg-slate-50 py-16 sm:py-20">

@@ -19,10 +19,9 @@ import homepageImages from "../data/homepageImages";
 import industrialImages from "../data/industrialImages";
 import services from "../data/services";
 import siteConfig from "../data/siteConfig";
-import HeroImages from "../assets/newImages/hero-banner.jpg";
 
 const serviceImages = {
-  "manufacturing-consulting": homepageImages.manufacturing,
+  "manufacturing-consulting": homepageImages.homeManufacturing,
   "executive-search-placement": homepageImages.executiveSearch,
 };
 
@@ -127,9 +126,7 @@ function Home() {
             >
               <div className="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-[var(--brand-teal)] shadow-2xl shadow-[var(--brand-deep-teal)]/15 sm:aspect-[1.08/1]">
                 <img
-                  src={HeroImages}
-                  srcSet={HeroImages}
-                  sizes={homepageImages.hero.sizes}
+                  src={homepageImages.hero.src}
                   alt={homepageImages.hero.alt}
                   fetchPriority="high"
                   className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -508,7 +505,7 @@ function Home() {
                   src={image}
                   alt={`Manufacturing industry example ${index + 1}`}
                   loading="lazy"
-                  className=" w-full h-auto object-cover"
+                  className="w-full h-auto object-cover"
                 />
               </Reveal>
             ))}

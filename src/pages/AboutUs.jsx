@@ -4,8 +4,6 @@ import Container from "../components/common/Container";
 import PageBanner from "../components/common/PageBanner";
 import Reveal from "../components/common/Reveal";
 import pageImages from "../data/pageImages";
-import FounderImg from "../assets/Puneet Mehendiratta.jpg";
-import HeroAbout from "../assets/newImages/ABOUT_PAGE_BANNER.jpg";
 
 const values = [
   {
@@ -34,7 +32,7 @@ function AboutUs() {
         eyebrow="About HECTOGRO®"
         title="Practical experience. Purposeful improvement."
         description="An Indian consulting firm focused on operational efficiency and executive search, founded in 2021."
-        image={HeroAbout}
+        image={pageImages.about.banner}
         imageCaption="Manufacturing experience at the heart of our work"
         cta={{ to: "/why-choose-us", label: "Why HECTOGRO" }}
       />
@@ -140,10 +138,8 @@ function AboutUs() {
             >
               <div className="aspect-[4/3]">
                 <img
-                  src={FounderImg}
-                  srcSet={FounderImg}
-                  sizes={pageImages.about.founder.sizes}
-                  alt="Puneet Mehendiratta"
+                  src={pageImages.about.founder.src}
+                  alt={pageImages.about.founder.alt}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
